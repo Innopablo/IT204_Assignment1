@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Registration Form</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --card-bg: #fff;
+      --accent: #2563eb;
+      --muted: #6b7280;
+      --danger: #dc2626;
+    }
+    body {
+      background: #f3f4f6;
+      padding: 32px;
+      color: #111827;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+    }
+    h1 { margin: 0 0 12px 0; font-size: 20px; }
+    p.lead { margin: 0 0 18px 0; color: var(--muted); }
+
+    form > fieldset {
+      border: none;
+      padding: 0;
+      margin: 12px 0 20px 0;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display:block;
+      font-weight:600;
+      margin-bottom:6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea {
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e5e7eb;
+      box-sizing:border-box;
+      font-size:14px;
+    }
+
+    .group {
+      margin-bottom:14px;
+    }
+
+    .checkbox-grid {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .checkbox-item {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 8px;
+      border:1px solid #e6e9ef;
+      border-radius:8px;
+      background:#fff;
+    }
+
+    .actions {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .error { color: var(--danger); font-size:13px; margin-top:6px; }
+
+    pre.result {
+      background:#0f172a;
+      color:#d1fae5;
+      padding:12px;
+      border-radius:8px;
+      overflow:auto;
+      margin-top:16px;
+    }
+
+    @media (max-width:640px) {
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" role="region" aria-labelledby="formTitle">
+      <h1 id="formTitle">Student Registration</h1>
+
+
+      <form id="regForm" novalidate>
+        <fieldset>
+          <div class="row">
+            <div class="group">
+              <label for="firstname">First name <span aria-hidden="true">*</span></label>
+              <input id="firstname" name="firstname" type="text" required autocomplete="given-name" />
+              <div class="error" id="err-firstname" aria-live="polite"></div>
+            </div>
+
+            <div class="group">
+              <label for="lastname">Last name <span aria-hidden="true">*</span></label>
+              <input id="lastname" name="lastname" type="text" required autocomplete="family-name" />
+              <div class="error" id="err-lastname" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="group">
+            <label for="regno">Registration number <span aria-hidden="true">*</span></label>
+            <input id="regno" name="registrationNumber" type="number" required min="0" step="1" placeholder="e.g. 202501234" />
+            <div class="error" id="err-regno" aria-live="polite"></div>
+          </div>
+
+          <div class="group" aria-labelledby="courseLabel" role="group">
+            <div id="courseLabel"><label>Course choices <span aria-hidden="true">*</span></label></div>
+            <div class="checkbox-grid" id="courses">
+              <label class="checkbox-item"><input type="checkbox" name="courses" value="IT204" /> <span>IT204</span></label>
+              <label class="checkbox-item"><input type="checkbox" name="courses" value="BM205" /> <span>BM205</span></label>
+              <label class="checkbox-item"><input type="checkbox" name="courses" value="BM206" /> <span>BM206</span></label>
+              <label class="checkbox-item"><input type="checkbox" name="courses" value="IT207" /> <span>IT207</span></label>
+            </div>
+            <div class="error" id="err-courses" aria-live="polite"></div>
+          </div>
+
+          <div class="group" aria-labelledby="colourLabel" role="group">
+            <div id="colourLabel"><label>Favourite colour</label></div>
+            <div class="checkbox-grid">
+              <label class="checkbox-item"><input type="checkbox" name="colours" value="Red" /> <span>Red</span></label>
+              <label class="checkbox-item"><input type="checkbox" name="colours" value="Blue" /> <span>Blue</span></label>
+              <label class="checkbox-item"><input type="checkbox" name="colours" value="Green" /> <span>Green</span></label>
+              <label class="checkbox-item"><input type="checkbox" name="colours" value="Yellow" /> <span>Yellow</span></label>
+              <label class="checkbox-item"><input type="checkbox" name="colours" value="Purple" /> <span>Purple</span></label>
+            </div>
+            <div class="error" id="err-colours" aria-live="polite"></div>
+          </div>
+
+          <div class="group">
+            <label for="signoff">Sign-off (comments)</label>
+            <textarea id="signoff" name="signoff" rows="4" placeholder="Sign off"></textarea>
+          </div>
+
+          <div class="group">
+            <label for="datesigned">Date signed off <span aria-hidden="true">*</span></label>
+            <input id="datesigned" name="dateSigned" type="date" required />
+            <div class="error" id="err-date" aria-live="polite"></div>
+          </div>
+
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Submit </button>
+
+        </div>
+      </form>
+
+
+    </div>
+  </div>
